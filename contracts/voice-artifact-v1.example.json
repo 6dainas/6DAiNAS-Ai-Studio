@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "artifact_id": "demo-001",
+  "language": "ta",
+  "media_type": "audio/wav",
+  "file": "narration.wav",
+  "rights_confirmed": true
+}
