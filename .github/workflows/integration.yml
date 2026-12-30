@@ -1,0 +1,29 @@
+name: Cross-repository M01 smoke
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/checkout@v4
+        with:
+          repository: 6dainas/6DAiNAS-AI-Voice-Studio
+          ref: 63bb9f00527a9e11ac1f3cbc81ddc526607d8961
+          path: sibling-voice
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: 6dainas/6DAiNAS-AI-Media-Studio
+          ref: a9e899274167aee1065f237f400b33d8a5232d60
+          path: sibling-media
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: python -m unittest discover -s tests -v
+        env:
+          VOICE_REPO: sibling-voice
+          MEDIA_REPO: sibling-media
