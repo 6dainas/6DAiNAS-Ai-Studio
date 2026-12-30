@@ -27,3 +27,14 @@ jobs:
         env:
           VOICE_REPO: sibling-voice
           MEDIA_REPO: sibling-media
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Real-browser rehearsal (Chrome, fake microphone, synthetic media)
+        working-directory: e2e
+        run: npm ci --ignore-scripts && npm test
+        env:
+          CHROME_CHANNEL: chrome
+          PYTHON: python
+          VOICE_REPO: ${{ github.workspace }}/sibling-voice
+          MEDIA_REPO: ${{ github.workspace }}/sibling-media

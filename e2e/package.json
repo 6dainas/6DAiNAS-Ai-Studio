@@ -1,0 +1,6 @@
+{
+  "name": "6dainas-m01-browser-rehearsal",
+  "private": true,
+  "scripts": { "test": "node --test workspace.test.cjs" },
+  "devDependencies": { "playwright": "1.63.0" }
+}
