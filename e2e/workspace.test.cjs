@@ -168,7 +168,7 @@ test("Pipeline: browser exports render to three playable MP4s", async () => {
   }
 });
 
-test("Parent: the real job report opens and still awaits owner review", async () => {
+test("Parent: the real job report opens and awaits, then shows, the owner decision", async () => {
   await page.goto(sites.parent);
   await page.setInputFiles("#report", file("job/status.json"));
   await statusIs("#state", /review required/);
@@ -176,6 +176,14 @@ test("Parent: the real job report opens and still awaits owner review", async ()
   assert.equal(details.technical_pass, true);
   assert.equal(details.owner_accepted, false);
   assert.deepEqual(details.formats, ["9:16", "16:9", "1:1"]);
+
+  // A test decision on synthetic media, to check the review step itself.
+  python("review_job.py", "accept", "--job-dir", file("job"), "--confirm-watched");
+  python("review_job.py", "verify", "--job-dir", file("job"));
+  // Choose the same file again through the picker, without clearing first.
+  const [chooser] = await Promise.all([page.waitForEvent("filechooser"), page.click("#report")]);
+  await chooser.setFiles(file("job/status.json"));
+  await statusIs("#state", /Owner accepted/);
   await page.click("#clear");
   assert.equal(await page.textContent("#details"), "");
 });

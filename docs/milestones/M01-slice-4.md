@@ -5,7 +5,7 @@
 1. Voice: permission gate, microphone recording, playback, audio and profile downloads, then `prepare-reference` on the downloaded recording.
 2. Media: video playback, rejection of a cue past the end of the video, Tamil cue display, reviewed SRT export.
 3. Parent CLI: `job_runner.py` renders from those browser exports; each of the three MP4s plays in Chrome at its expected size.
-4. Parent viewer: opens the real `status.json`, which still awaits owner review.
+4. Parent viewer: opens the real `status.json`, which awaits owner review, then shows a test decision made with `review_job.py`.
 
 A script error, a Content-Security-Policy violation or a request to any non-local address fails the run.
 
