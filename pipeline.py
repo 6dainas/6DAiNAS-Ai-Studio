@@ -22,6 +22,9 @@ def run(voice_repo, media_repo, narration, visual, captions, out, language, righ
         raise ValueError("All three inputs must be files")
     if captions.suffix.lower()!=".srt":
         raise ValueError("Expected reviewed SRT captions")
+    subtitle_qc=json.loads(invoke(media_repo,"subtitle_qc.py","--subtitles",captions,"--audio",narration))
+    if not subtitle_qc.get("technical_pass"):
+        raise ValueError("Subtitle technical QC failed")
     out=Path(out).resolve()
     out.mkdir(mode=0o700,parents=True,exist_ok=False)
     wav=out/"narration.wav"
@@ -38,7 +41,7 @@ def run(voice_repo, media_repo, narration, visual, captions, out, language, righ
         qc=json.loads(invoke(media_repo,"media_qc.py","--video",target,"--narration",wav,"--format",fmt,"--require-subtitles"))
         results[fmt]=qc
     report={"technical_pass":all(x["pass"] for x in results.values()),"voice_qc":reference_qc,
-            "renders":results,"source":"caller_supplied_narration","voice_clone_verified":False,
+            "subtitle_qc":subtitle_qc,"renders":results,"source":"caller_supplied_narration","voice_clone_verified":False,
             "caption_content_verified":False,"owner_accepted":False}
     (out/"qc.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
     return report
