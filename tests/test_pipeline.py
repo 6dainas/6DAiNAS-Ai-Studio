@@ -20,9 +20,15 @@ class Integration(unittest.TestCase):
             out=p/"output"
             result=run(VOICE,MEDIA,wav,clip,srt,out,"en",True)
             self.assertTrue(result["technical_pass"])
+            self.assertTrue(result["subtitle_qc"]["technical_pass"])
+            self.assertEqual(result["subtitle_qc"]["cue_count"],1)
             self.assertFalse(result["voice_clone_verified"])
             self.assertFalse(result["owner_accepted"])
             self.assertEqual(len(result["renders"]),3)
             manifest=json.loads((out/"manifest.json").read_text())
             self.assertEqual(manifest["sha256"],digest(out/"narration.wav"))
             with self.assertRaises(FileExistsError): run(VOICE,MEDIA,wav,clip,srt,out,"en",True)
+            srt.write_text("1\n00:00:00,000 --> 00:00:05,000\nToo long\n",encoding="utf-8")
+            rejected=p/"rejected"
+            with self.assertRaises(subprocess.CalledProcessError): run(VOICE,MEDIA,wav,clip,srt,rejected,"en",True)
+            self.assertFalse(rejected.exists())
