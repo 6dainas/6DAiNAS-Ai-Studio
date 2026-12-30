@@ -13,13 +13,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: 6dainas/6DAiNAS-AI-Voice-Studio
-          ref: 8e3ef298d11e8d4c55ab2f0cb4f3196ee176f85b
+          ref: 362ae96d82bdca276f52d8f9059e5764ec1354f1
           path: sibling-voice
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: 6dainas/6DAiNAS-AI-Media-Studio
-          ref: 50453e90587c4fe8c96f2be5ef58f49109e4d668
+          ref: 89ce459c5884ab52ac3515d04f1d4ddda87dd489
           path: sibling-media
           persist-credentials: false
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
