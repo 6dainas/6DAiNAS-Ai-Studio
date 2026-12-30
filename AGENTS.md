@@ -1,0 +1,3 @@
+# Agent instructions
+Read README.md and docs/M01.md before editing. This repository owns: Platform integration, versioned contracts, deployment, architecture and end-to-end acceptance.
+Work on milestone branches, write tests and preserve evidence under docs/milestones/. Do not duplicate another repository's business logic. Never commit private recordings, generated private media, secrets or machine details. Review and pin model/code revisions; never silently send recordings to cloud providers. Do not push to main, merge, deploy, provision paid resources or publish content without owner approval. Do not claim completion without acceptance evidence. Use the umbrella repository's artifact contract and record any proposed breaking change there first.
